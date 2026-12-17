@@ -1,0 +1,278 @@
+/* ============================================================
+   COMPONENTES DE DOMÍNIO
+   ------------------------------------------------------------
+   Nomenclatura BEM:
+     .bloco             -> o componente inteiro
+     .bloco__elemento   -> uma parte que só existe dentro dele
+     .bloco--modificador-> uma variação do bloco
+
+   Por que BEM? Porque o nome da classe responde sozinho a três
+   perguntas: de quem é, o que é, e em que estado está.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   BLOCO: patient-list
+   ------------------------------------------------------------ */
+.patient-list {
+  display: grid;
+  grid-template-columns: 1fr;          /* celular: 1 coluna */
+  gap: var(--espaco-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* CSS-1: mobile-first — cada media query ACRESCENTA, não desfaz. */
+@media (min-width: 768px) {
+  .patient-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .patient-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ------------------------------------------------------------
+   BLOCO: patient-card
+   ------------------------------------------------------------ */
+.patient-card {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-1);
+  padding: var(--espaco-4);
+  transition: box-shadow 150ms ease;
+}
+
+.patient-card:hover {
+  box-shadow: var(--sombra-2);
+}
+
+.patient-card__name {
+  margin: 0 0 var(--espaco-1);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.patient-card__meta {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.patient-card__id {
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+}
+
+/* CSS-2: inativo = fundo acinzentado + borda TRACEJADA + opacidade
+   (forma, não só cor) e o selo "Inativo" com texto. */
+.patient-card--inactive {
+  background-color: var(--cor-fundo);
+  border-style: dashed;
+  opacity: 0.75;
+}
+
+.patient-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.patient-card__link:hover,
+.patient-card__link:focus-visible {
+  text-decoration: underline;
+}
+
+.patient-card__counter {
+  margin: var(--espaco-2) 0 0;
+  color: var(--cor-marca-escura);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+
+/* ------------------------------------------------------------
+   BLOCO: status-badge
+   ------------------------------------------------------------ */
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: var(--espaco-1) var(--espaco-3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.status-badge--active {
+  background-color: var(--cor-marca-suave);
+  color: var(--cor-marca-escura);
+}
+
+.status-badge--inactive {
+  background-color: var(--cor-alerta-suave);
+  color: var(--cor-alerta-escura);
+}
+
+/* ------------------------------------------------------------
+   BLOCO: empty-state
+   ------------------------------------------------------------ */
+.empty-state {
+  background-color: var(--cor-superficie);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio-md);
+  padding: var(--espaco-6);
+  text-align: center;
+  color: var(--cor-texto-suave);
+}
+
+.empty-state__title {
+  margin: 0 0 var(--espaco-2);
+  color: var(--cor-texto);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   Tela de detalhe do paciente (Atividade 01)
+   ------------------------------------------------------------ */
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--espaco-4);
+  color: var(--cor-marca-escura);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* BLOCO: detail-header */
+.detail-header {
+  margin-bottom: var(--espaco-5);
+}
+
+.detail-header__name {
+  margin: 0 0 var(--espaco-1);
+  font-size: 1.375rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.detail-header__meta {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+/* BLOCO: section-title */
+.section-title {
+  margin: var(--espaco-5) 0 var(--espaco-3);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.section-title__count {
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+}
+
+/* BLOCO: encounter-form */
+.encounter-form {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-md);
+  padding: var(--espaco-4);
+}
+
+.encounter-form__optional {
+  color: var(--cor-texto-suave);
+  font-weight: 400;
+}
+
+.encounter-form__submit {
+  width: 100%;               /* celular: botão em largura total, fácil de tocar */
+}
+
+@media (min-width: 768px) {
+  .encounter-form__submit {
+    width: auto;
+  }
+}
+
+/* BLOCO: form-error  (o texto vem do backend) */
+.form-error {
+  margin: 0 0 var(--espaco-3);
+  padding: var(--espaco-3);
+  background-color: var(--cor-alerta-suave);
+  border-left: 4px solid var(--cor-alerta);
+  border-radius: var(--raio-sm);
+  color: var(--cor-alerta-escura);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   BLOCO: encounter-list / encounter-item
+   ------------------------------------------------------------ */
+.encounter-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espaco-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encounter-item {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-marca);
+  border-radius: var(--raio-md);
+  box-shadow: var(--sombra-1);
+  padding: var(--espaco-4);
+  min-width: 0;                        /* deixa o texto longo quebrar em vez de estourar */
+}
+
+.encounter-item__header {
+  display: flex;
+  flex-wrap: wrap;                     /* 375px: data e id podem ir para linhas diferentes */
+  justify-content: space-between;
+  gap: var(--espaco-1) var(--espaco-3);
+  margin-bottom: var(--espaco-2);
+}
+
+.encounter-item__date {
+  color: var(--cor-marca-escura);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.encounter-item__id {
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+}
+
+.encounter-item__complaint {
+  margin: 0 0 var(--espaco-2);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.encounter-item__notes {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Sem conduta registrada: itálico (forma), não só cor */
+.encounter-item__notes--empty {
+  font-style: italic;
+}
