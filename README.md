@@ -88,7 +88,7 @@ Erros sempre no formato `{ "error": "mensagem" }`, inclusive JSON malformado.
 
 ### Autoavaliação (5 linhas)
 
-_Preencham com as palavras de vocês: o que travou e como destravaram._
+A maior dificuldade do projeto foi manter a separação rígida de responsabilidades entre `api.js`, `state.js` e `render.js`, evitando chamadas de rede ou regras de negócio fora do lugar durante a implementação das rotas por hash e do formulário de atendimento. No backend, o ponto que exigiu mais atenção foi validar datas reais no formato `AAAA-MM-DDTHH:MM` (recusando dias inexistentes como `2026-02-31`), normalizar `notes` vazio para `NULL` e garantir o retorno `404` antes do `400` sem quebrar o padrão `{ "error": "..." }` em JSON malformado. Para destravar, centralizei a conversão `snake_case`/`camelCase` na borda, deixei a ordenação apenas no SQL (`ORDER BY started_at DESC, id DESC`) e separei `isLoading`, `errorMessage` e `notFound` no estado da tela.
 
 ---
 
